@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head(${titulo})}"></head>
+<body>
+<nav th:replace="~{fragments/base :: navbar('participantes')}"></nav>
+<main class="container py-4 form-estrecho">
+    <a class="d-inline-block mb-3" th:href="@{/participantes}">Volver a participantes</a>
+    <h1 class="h3 mb-3" th:text="${titulo}">Registrar participante</h1>
+
+    <div class="alert alert-danger" role="alert" th:if="${errorApi}" th:text="${errorApi}">Error del servicio</div>
+
+    <form class="card card-body" method="post" novalidate th:action="@{${accion}}" th:object="${participanteForm}">
+        <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre completo</label>
+            <input type="text" id="nombre" class="form-control" maxlength="120" th:field="*{nombre}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{nombre}">Error</div>
+        </div>
+        <div class="mb-4">
+            <label for="correo" class="form-label">Correo electrónico</label>
+            <input type="email" id="correo" class="form-control" maxlength="150" th:field="*{correo}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{correo}">Error</div>
+            <div class="form-text">El correo identifica a la persona: no puede repetirse.</div>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Guardar participante</button>
+            <a class="btn btn-outline-secondary" th:href="@{/participantes}">Cancelar</a>
+        </div>
+    </form>
+</main>
+<th:block th:replace="~{fragments/base :: scripts}"></th:block>
+</body>
+</html>

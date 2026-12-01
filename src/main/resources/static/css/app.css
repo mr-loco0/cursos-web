@@ -1,0 +1,54 @@
+/* Estilos propios del Centro de capacitación; Bootstrap hace el resto del trabajo. */
+:root {
+  --tinta: #17313b;
+  --verde: #1f7a5c;
+  --verde-oscuro: #17624a;
+  --ambar: #e0a100;
+  --rojo: #b4332a;
+  --bs-primary: #1f7a5c;
+  --bs-primary-rgb: 31, 122, 92;
+  --bs-link-color-rgb: 31, 122, 92;
+  --bs-link-hover-color-rgb: 23, 98, 74;
+  --bs-body-bg: #f4f6f7;
+  --bs-body-color: #17313b;
+  --bs-body-font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body { background: var(--bs-body-bg); }
+
+.app-navbar { background: var(--tinta); }
+.app-navbar .navbar-brand { font-weight: 700; }
+.app-navbar .nav-link.active { font-weight: 700; border-bottom: 2px solid #fff; }
+
+.btn-primary {
+  --bs-btn-bg: var(--verde);
+  --bs-btn-border-color: var(--verde);
+  --bs-btn-hover-bg: var(--verde-oscuro);
+  --bs-btn-hover-border-color: var(--verde-oscuro);
+  --bs-btn-active-bg: #145340;
+  --bs-btn-active-border-color: #145340;
+  --bs-btn-disabled-bg: var(--verde);
+  --bs-btn-disabled-border-color: var(--verde);
+}
+
+.card { border: 1px solid #dfe5e8; border-radius: .5rem; box-shadow: none; }
+.table > :not(caption) > * > * { padding: .9rem 1rem; }
+.table thead th { font-weight: 700; color: #4a5f68; background: #fafbfb; }
+
+/* Medidor de lugares: lo primero que se necesita saber de un curso */
+.meter { min-width: 11rem; }
+.meter .progress { height: .7rem; background: #e3e9ec; border-radius: 999px; }
+.meter .progress-bar.estado-ok { background: var(--verde); }
+.meter .progress-bar.estado-pocos { background: var(--ambar); }
+.meter .progress-bar.estado-lleno { background: var(--rojo); }
+.meter-texto { font-size: .9rem; }
+
+.vacio {
+  border: 2px dashed #c4d0d6;
+  border-radius: .5rem;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  background: #fff;
+}
+
+.form-estrecho { max-width: 40rem; }

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head(${titulo})}"></head>
+<body>
+<nav th:replace="~{fragments/base :: navbar('cursos')}"></nav>
+<main class="container py-4 form-estrecho">
+    <a class="d-inline-block mb-3" th:href="@{/cursos}">Volver a cursos</a>
+    <h1 class="h3 mb-3" th:text="${titulo}">Crear curso</h1>
+
+    <div class="alert alert-danger" role="alert" th:if="${errorApi}" th:text="${errorApi}">Error del servicio</div>
+
+    <form class="card card-body" method="post" novalidate th:action="@{${accion}}" th:object="${cursoForm}">
+        <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre del curso</label>
+            <input type="text" id="nombre" class="form-control" maxlength="120" th:field="*{nombre}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{nombre}">Error</div>
+        </div>
+        <div class="mb-3">
+            <label for="instructor" class="form-label">Instructor</label>
+            <input type="text" id="instructor" class="form-control" maxlength="120" th:field="*{instructor}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{instructor}">Error</div>
+        </div>
+        <div class="mb-3">
+            <label for="descripcion" class="form-label">Descripción</label>
+            <textarea id="descripcion" class="form-control" rows="3" maxlength="500" th:field="*{descripcion}" th:errorclass="is-invalid"></textarea>
+            <div class="invalid-feedback" th:errors="*{descripcion}">Error</div>
+        </div>
+        <div class="mb-4">
+            <label for="cupo" class="form-label">Cupo (personas que caben)</label>
+            <input type="number" id="cupo" class="form-control" min="1" th:field="*{cupo}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{cupo}">Error</div>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Guardar curso</button>
+            <a class="btn btn-outline-secondary" th:href="@{/cursos}">Cancelar</a>
+        </div>
+    </form>
+</main>
+<th:block th:replace="~{fragments/base :: scripts}"></th:block>
+</body>
+</html>

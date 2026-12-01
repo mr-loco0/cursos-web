@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head('Inscribir a un participante')}"></head>
+<body>
+<nav th:replace="~{fragments/base :: navbar('inscripciones')}"></nav>
+<main class="container py-4 form-estrecho">
+    <a class="d-inline-block mb-3" th:href="@{/inscripciones}">Volver a inscripciones</a>
+    <h1 class="h3 mb-3">Inscribir a un participante</h1>
+
+    <div class="alert alert-danger" role="alert" th:if="${errorApi}" th:text="${errorApi}">Error del servicio</div>
+
+    <form class="card card-body" method="post" novalidate th:action="@{/inscripciones}" th:object="${inscripcionForm}">
+        <div class="mb-3">
+            <label for="cursoId" class="form-label">Curso</label>
+            <select id="cursoId" class="form-select" th:field="*{cursoId}" th:errorclass="is-invalid">
+                <option value="">Selecciona un curso</option>
+                <option th:each="c : ${cursos}" th:value="${c.id}" th:disabled="${c.lleno}"
+                        th:text="${c.lleno} ? |${c.nombre} (completo)| : |${c.nombre} (quedan ${c.cuposDisponibles} lugares)|">Curso</option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{cursoId}">Error</div>
+        </div>
+        <div class="mb-4">
+            <label for="participanteId" class="form-label">Participante</label>
+            <select id="participanteId" class="form-select" th:field="*{participanteId}" th:errorclass="is-invalid">
+                <option value="">Selecciona un participante</option>
+                <option th:each="p : ${participantes}" th:value="${p.id}"
+                        th:text="|${p.nombre} (${p.correo})|">Participante</option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{participanteId}">Error</div>
+            <div class="form-text" th:if="${#lists.isEmpty(participantes)}">
+                Todavía no hay participantes. <a th:href="@{/participantes/nuevo}">Registra el primero</a>.
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Inscribir</button>
+            <a class="btn btn-outline-secondary" th:href="@{/inscripciones}">Cancelar</a>
+        </div>
+    </form>
+</main>
+<th:block th:replace="~{fragments/base :: scripts}"></th:block>
+</body>
+</html>

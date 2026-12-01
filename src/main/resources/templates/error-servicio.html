@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head('Servicio no disponible')}"></head>
+<body>
+<nav th:replace="~{fragments/base :: navbar('')}"></nav>
+<main class="container py-5 form-estrecho">
+    <div class="card card-body">
+        <h1 class="h4 mb-2">No pudimos cargar la información</h1>
+        <p class="mb-3" th:text="${mensaje}">Mensaje de error</p>
+        <p class="text-secondary">Enciende el proyecto <strong>cursos-api</strong> y vuelve a intentarlo.</p>
+        <div><a class="btn btn-primary" th:href="@{/cursos}">Reintentar</a></div>
+    </div>
+</main>
+<th:block th:replace="~{fragments/base :: scripts}"></th:block>
+</body>
+</html>
